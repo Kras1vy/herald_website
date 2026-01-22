@@ -1,1 +1,54 @@
 @import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Warm minimalist palette */
+    --bg: #f2efe6;
+    --surface: #f6f3ec;
+    --ink: #0c0c0c;
+    --muted: #6b6b6b;
+    --line: color-mix(in oklab, var(--ink) 14%, transparent);
+    --shadow: 0 20px 60px color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    text-rendering: geometricPrecision;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--ink) 16%, var(--bg));
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--ink) 55%, transparent);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .hairline {
+    border-color: var(--line);
+  }
+
+  .label {
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+  }
+
+  .caps {
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+}
