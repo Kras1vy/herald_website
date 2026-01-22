@@ -16,15 +16,24 @@ export function Footer({ email }: { email?: string }) {
               reporting.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-neutral-700">
-              <a className="caps underline decoration-black/20 hover:decoration-black/50" href={`mailto:${contactEmail}`}>
+              <a
+                className="caps underline decoration-black/20 hover:decoration-black/50"
+                href={`mailto:${contactEmail}`}
+              >
                 {contactEmail}
               </a>
               <span className="text-neutral-300">•</span>
-              <a className="caps underline decoration-black/20 hover:decoration-black/50" href="/#book">
+              <a
+                className="caps underline decoration-black/20 hover:decoration-black/50"
+                href="/#contact"
+              >
                 Book a call
               </a>
               <span className="text-neutral-300">•</span>
-              <Link className="caps underline decoration-black/20 hover:decoration-black/50" href="/materials">
+              <Link
+                className="caps underline decoration-black/20 hover:decoration-black/50"
+                href="/materials"
+              >
                 Materials
               </Link>
             </div>

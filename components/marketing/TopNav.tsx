@@ -1,8 +1,6 @@
 import Link from "next/link";
-
-import { cn } from "@/lib/cn";
-
 import { ButtonLink } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
 
 import { Container } from "../ui/Container";
 
@@ -50,7 +48,7 @@ export function TopNav({ className }: { className?: string }) {
             <Link className="caps text-xs text-neutral-600 hover:text-black" href="/materials">
               Materials
             </Link>
-            <ButtonLink href="/#book" size="md">
+            <ButtonLink href="/#contact" size="md">
               Book a call
             </ButtonLink>
           </div>

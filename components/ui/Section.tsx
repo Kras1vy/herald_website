@@ -6,12 +6,14 @@ export function Section({
   id,
   label,
   title,
+  action,
   children,
   className,
 }: {
   id?: string;
   label?: string;
   title?: string;
+  action?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -21,7 +23,14 @@ export function Section({
         {(label || title) && (
           <header className="mb-8 grid gap-3 sm:mb-10">
             {label && <div className="label text-[0.65rem] text-neutral-600">{label}</div>}
-            {title && <h2 className="text-balance text-2xl font-semibold sm:text-3xl">{title}</h2>}
+            {title ? (
+              <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+                <h2 className="text-balance text-2xl font-semibold sm:text-3xl">{title}</h2>
+                {action ? <div className="lg:justify-self-end">{action}</div> : null}
+              </div>
+            ) : action ? (
+              <div className="lg:justify-self-end">{action}</div>
+            ) : null}
           </header>
         )}
         {children}

@@ -1,8 +1,6 @@
 import Link from "next/link";
-
-import { materials } from "@/content/materials";
-
 import { Container } from "@/components/ui/Container";
+import { materials } from "@/content/materials";
 
 const kindLabel: Record<(typeof materials)[number]["kind"], string> = {
   deck: "Deck",
@@ -65,7 +63,10 @@ export default function MaterialsPage() {
 
         <div className="mt-12 text-xs text-neutral-600">
           Tip: For bank buyers, usually the fastest path is{" "}
-          <span className="font-[var(--font-mono)]">Deck → One‑pager → Security summary → Demo</span>.
+          <span className="font-[var(--font-mono)]">
+            Deck → One‑pager → Security summary → Demo
+          </span>
+          .
         </div>
       </Container>
     </div>

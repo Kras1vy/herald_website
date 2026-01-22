@@ -29,10 +29,7 @@ export function BookingEmbed({ url }: { url?: string }) {
   if (isCalendly(url)) {
     return (
       <div className="overflow-hidden rounded-3xl border hairline bg-[var(--surface)] shadow-[var(--shadow)]">
-        <div
-          className="calendly-inline-widget h-[min(74svh,52rem)] min-w-[20rem]"
-          data-url={url}
-        />
+        <div className="calendly-inline-widget h-[min(74svh,52rem)] min-w-[20rem]" data-url={url} />
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"
           strategy="afterInteractive"
@@ -69,7 +66,10 @@ export function BookingEmbed({ url }: { url?: string }) {
   return (
     <div className="rounded-3xl border hairline bg-[var(--surface)] p-6 shadow-[var(--shadow)]">
       <p className="text-sm text-neutral-800">Open booking link:</p>
-      <a className="mt-2 block break-all text-sm underline decoration-black/20 hover:decoration-black/50" href={url}>
+      <a
+        className="mt-2 block break-all text-sm underline decoration-black/20 hover:decoration-black/50"
+        href={url}
+      >
         {url}
       </a>
     </div>

@@ -19,7 +19,10 @@ export default function BookPage() {
               Choose a time slot. You’ll receive a calendar invite and confirmation.
             </p>
             <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-700">
-              <Link className="caps underline decoration-black/20 hover:decoration-black/50" href="/#book">
+              <Link
+                className="caps underline decoration-black/20 hover:decoration-black/50"
+                href="/#contact"
+              >
                 Back to homepage
               </Link>
               {bookingUrl ? (

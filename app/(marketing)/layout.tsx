@@ -1,5 +1,5 @@
-import { TopNav } from "@/components/marketing/TopNav";
 import { Footer } from "@/components/marketing/Footer";
+import { TopNav } from "@/components/marketing/TopNav";
 import { WordmarkRail } from "@/components/marketing/WordmarkRail";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
