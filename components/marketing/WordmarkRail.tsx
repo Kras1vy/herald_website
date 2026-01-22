@@ -11,7 +11,7 @@ export function WordmarkRail({ className }: { className?: string }) {
       )}
     >
       <div className="flex h-full items-center justify-center px-10">
-        <div className="caps text-[4.5rem] font-semibold tracking-[0.34em] text-black/15 [writing-mode:vertical-rl]">
+        <div className="caps text-[4.5rem] font-semibold tracking-[0.34em] text-[color-mix(in_oklab,var(--ink)_18%,transparent)] [writing-mode:vertical-rl]">
           HERALD
         </div>
       </div>

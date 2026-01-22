@@ -51,7 +51,7 @@ export function ContactInlineActions({
         </Button>
         {bookingUrl ? (
           <a
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border px-7 text-[0.95rem] transition will-change-transform hairline bg-transparent text-[var(--ink)] hover:bg-black/5"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border px-7 text-[0.95rem] transition will-change-transform hairline bg-transparent text-[var(--ink)] hover:bg-[color-mix(in_oklab,var(--ink)_6%,transparent)]"
             href={bookingUrl}
             target="_blank"
             rel="noreferrer"

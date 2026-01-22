@@ -10,8 +10,9 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-transparent bg-black text-[var(--bg)] shadow-[0_10px_30px_color-mix(in_oklab,var(--ink)_25%,transparent)] hover:translate-y-[-1px] active:translate-y-0",
-  ghost: "hairline bg-transparent text-[var(--ink)] hover:bg-black/5",
+    "border-transparent bg-[var(--ink)] text-[var(--bg)] shadow-[0_10px_30px_color-mix(in_oklab,var(--ink)_18%,transparent)] hover:translate-y-[-1px] active:translate-y-0",
+  ghost:
+    "hairline bg-transparent text-[var(--ink)] hover:bg-[color-mix(in_oklab,var(--ink)_6%,transparent)]",
 };
 
 const sizes: Record<ButtonSize, string> = {

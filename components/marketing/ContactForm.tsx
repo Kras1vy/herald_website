@@ -26,7 +26,7 @@ function Field({
     <label className={cn("grid gap-2", className)}>
       <span className="label text-[0.65rem] text-neutral-700">{label}</span>
       <input
-        className="h-12 w-full rounded-2xl border hairline bg-black/10 px-4 text-sm text-black placeholder:text-black/45 outline-none focus:bg-black/5 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_oklab,var(--ink)_35%,transparent)]"
+        className="h-12 w-full rounded-2xl border hairline bg-[color-mix(in_oklab,var(--ink)_7%,transparent)] px-4 text-sm text-[color:var(--ink)] placeholder:text-[color:color-mix(in_oklab,var(--ink)_45%,transparent)] outline-none focus:bg-[color-mix(in_oklab,var(--ink)_5%,transparent)] focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_oklab,var(--ink)_35%,transparent)]"
         type={type}
         value={value}
         placeholder={placeholder}
@@ -116,7 +116,7 @@ export function ContactForm({
       <label className="grid gap-2">
         <span className="label text-[0.65rem] text-neutral-700">Message</span>
         <textarea
-          className="min-h-32 w-full resize-none rounded-3xl border hairline bg-black/10 px-4 py-3 text-sm text-black placeholder:text-black/45 outline-none focus:bg-black/5 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_oklab,var(--ink)_35%,transparent)]"
+          className="min-h-32 w-full resize-none rounded-3xl border hairline bg-[color-mix(in_oklab,var(--ink)_7%,transparent)] px-4 py-3 text-sm text-[color:var(--ink)] placeholder:text-[color:color-mix(in_oklab,var(--ink)_45%,transparent)] outline-none focus:bg-[color-mix(in_oklab,var(--ink)_5%,transparent)] focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_oklab,var(--ink)_35%,transparent)]"
           value={message}
           placeholder="What are you evaluating? What data sources and reports matter?"
           onChange={(e) => setMessage(e.target.value)}

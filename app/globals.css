@@ -9,6 +9,19 @@
     --muted: #6b6b6b;
     --line: color-mix(in oklab, var(--ink) 14%, transparent);
     --shadow: 0 20px 60px color-mix(in oklab, var(--ink) 16%, transparent);
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    /* Dark palette (keeps the same token names) */
+    /* Warmer neutrals (avoid blue cast) */
+    --bg: #0c0b09;
+    --surface: #151310;
+    --ink: #f5f1ea;
+    --muted: #c9c0b6;
+    --line: color-mix(in oklab, var(--ink) 18%, transparent);
+    --shadow: 0 22px 80px color-mix(in oklab, #000 55%, transparent);
+    color-scheme: dark;
   }
 
   html,
@@ -50,5 +63,39 @@
   .caps {
     letter-spacing: 0.22em;
     text-transform: uppercase;
+  }
+
+  /*
+   Tailwind neutral helpers for dark theme.
+   These must live in @layer utilities so they override Tailwind utilities.
+  */
+  :root[data-theme="dark"] .text-neutral-800 {
+    color: color-mix(in oklab, var(--ink) 92%, transparent);
+  }
+  :root[data-theme="dark"] .text-neutral-700 {
+    color: color-mix(in oklab, var(--ink) 78%, transparent);
+  }
+  :root[data-theme="dark"] .text-neutral-600 {
+    color: color-mix(in oklab, var(--ink) 64%, transparent);
+  }
+  :root[data-theme="dark"] .text-neutral-500 {
+    color: color-mix(in oklab, var(--ink) 52%, transparent);
+  }
+  :root[data-theme="dark"] .text-neutral-300 {
+    color: color-mix(in oklab, var(--ink) 34%, transparent);
+  }
+
+  :root[data-theme="dark"] .bg-black\/50 {
+    background-color: color-mix(in oklab, var(--ink) 58%, transparent);
+  }
+
+  :root[data-theme="dark"] .decoration-black\/20 {
+    text-decoration-color: color-mix(in oklab, var(--ink) 28%, transparent);
+  }
+  :root[data-theme="dark"] .hover\:decoration-black\/50:hover {
+    text-decoration-color: color-mix(in oklab, var(--ink) 58%, transparent);
+  }
+  :root[data-theme="dark"] .hover\:text-black:hover {
+    color: var(--ink);
   }
 }

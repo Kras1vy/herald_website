@@ -294,15 +294,15 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-3xl border hairline bg-[var(--surface)] px-8 pb-7 pt-7 shadow-[var(--shadow)] lg:mt-12">
-              <div className="label text-[0.65rem] text-neutral-600">Availability</div>
-              <p className="mt-3 text-[0.95rem] leading-snug text-neutral-700">
+              <div className="label text-[0.65rem] text-[color:var(--muted)]">Availability</div>
+              <p className="mt-3 text-[0.95rem] leading-snug text-[color:color-mix(in_oklab,var(--ink)_72%,transparent)]">
                 Secure scheduling via Google Calendar. Choose a slot — we’ll send an invite and a
                 short agenda.
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 {bookingUrl ? (
                   <a
-                    className="inline-flex h-12 items-center justify-center rounded-full border border-transparent bg-black px-8 text-[0.95rem] leading-none text-[var(--bg)] shadow-[0_10px_30px_color-mix(in_oklab,var(--ink)_25%,transparent)]"
+                    className="inline-flex h-12 items-center justify-center rounded-full border border-transparent bg-[var(--ink)] px-8 text-[0.95rem] leading-none text-[var(--bg)] shadow-[0_10px_30px_color-mix(in_oklab,var(--ink)_18%,transparent)]"
                     href={bookingUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -310,12 +310,12 @@ export default function HomePage() {
                     Open calendar
                   </a>
                 ) : (
-                  <div className="caps text-xs text-neutral-600">
+                  <div className="caps text-xs text-[color:var(--muted)]">
                     Set <span className="font-[var(--font-mono)]">NEXT_PUBLIC_BOOKING_URL</span>
                   </div>
                 )}
                 <a
-                  className="caps text-xs text-neutral-700 underline decoration-black/20 hover:decoration-black/50"
+                  className="caps text-xs text-[color:color-mix(in_oklab,var(--ink)_72%,transparent)] underline decoration-[color-mix(in_oklab,var(--ink)_25%,transparent)] hover:decoration-[color-mix(in_oklab,var(--ink)_55%,transparent)]"
                   href="/book"
                 >
                   View embedded calendar
