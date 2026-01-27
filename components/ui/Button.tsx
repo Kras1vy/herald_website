@@ -38,7 +38,7 @@ export function Button({
       type={type}
       {...props}
     >
-      <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
+      <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1s] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
       <span className="relative z-20">{children}</span>
     </button>
   );
@@ -59,7 +59,7 @@ export function ButtonLink({
 }) {
   return (
     <Link className={cn(base, variants[variant], sizes[size], className)} href={href} {...props}>
-      <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
+      <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1s] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
       <span className="relative z-20">{children}</span>
     </Link>
   );

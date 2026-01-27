@@ -9,9 +9,9 @@ const items = [
   { href: "/#credit", label: "Credit" },
   { href: "/#documents", label: "Documents" },
   { href: "/#schedule", label: "Schedule" },
+  { href: "/#security", label: "Security" },
   { href: "/#portfolio", label: "Portfolio" },
   { href: "/#reporting", label: "Reporting" },
-  { href: "/#security", label: "Security" },
 ];
 
 export function TopNav({ className }: { className?: string }) {

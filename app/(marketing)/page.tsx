@@ -181,7 +181,7 @@ export default function HomePage() {
                 reporting.
               </p>
             </div>
-            <div className="shrink-0 flex items-center justify-center w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-gradient-to-br from-[#7c3aed] to-[#60a5fa] shadow-lg">
+            <div className="shrink-0 flex items-center justify-center w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-gradient-to-br shadow-lg border hairline hover:shadow-xl hover:scale-[1.02] flex flex-col justify-between bg-[var(--surface)] p-7 shadow-[var(--shadow)] transition-all duration-500 ease-spring hover:bg-[var(--hover-card)] hover:shadow-xl min-h-[147px]">
               {/* Handshake Icon */}
               <svg className="w-14 h-14 lg:w-16 lg:h-16 text-white" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3.15m3.15-3.15v-1.5a1.575 1.575 0 013.15 0v1.5m-3.15 0l-.075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 013.15 0V15M6.9 7.575a1.575 1.575 0 10-3.15 0v8.175a6.75 6.75 0 006.75 6.75h2.018a5.25 5.25 0 003.712-1.538l1.732-1.732a5.25 5.25 0 001.538-3.712l.003-2.024a.668.668 0 01.198-.471 1.575 1.575 0 10-2.228-2.228 3.818 3.818 0 00-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0116.35 15m.002 0h-.002" />
@@ -191,7 +191,7 @@ export default function HomePage() {
 
           {/* Second Feature - Visual Left, Content Right */}
           <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
-            <div className="shrink-0 flex items-center justify-center w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-gradient-to-br from-[#7c3aed] to-[#60a5fa] shadow-lg">
+            <div className="shrink-0 flex items-center justify-center w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-gradient-to-br shadow-lg border hairline hover:shadow-xl hover:scale-[1.02] flex flex-col justify-between bg-[var(--surface)] p-7 shadow-[var(--shadow)] transition-all duration-500 ease-spring hover:bg-[var(--hover-card)] hover:shadow-xl min-h-[147px]">
               {/* Documents Icon */}
               <svg className="w-14 h-14 lg:w-16 lg:h-16 text-white" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
@@ -265,7 +265,7 @@ export default function HomePage() {
       <Section id="security" label="Security" title="Security pack for procurement.">
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Left Hero Card - 1/3 width with gradient background */}
-          <div className="group lg:w-1/3 rounded-3xl bg-gradient-to-br from-[#7c3aed] to-[#60a5fa] p-8 shadow-lg transition-all duration-500 ease-spring hover:shadow-xl hover:scale-[1.02] flex flex-col justify-between min-h-[320px]">
+          <div className="group lg:w-1/3 rounded-3xl bg-gradient-to-br p-8 shadow-lg transition-all duration-500 ease-spring border hairline hover:shadow-xl hover:scale-[1.02] flex flex-col justify-between min-h-[320px] bg-[var(--surface)] p-7 shadow-[var(--shadow)] transition-all duration-500 ease-spring hover:bg-[var(--hover-card)] hover:translate-y-[-4px] hover:shadow-xl min-h-[147px]">
             <div>
               <h3 className="text-2xl font-bold text-white leading-tight">
                 Security
