@@ -6,13 +6,13 @@ type ButtonVariant = "primary" | "ghost";
 type ButtonSize = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2 text-sm transition will-change-transform";
+  "group relative inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2 text-sm transition-all duration-300 ease-spring will-change-transform overflow-hidden hover:scale-[1.02] active:scale-[0.98]";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-transparent bg-[var(--ink)] text-[var(--bg)] shadow-[0_10px_30px_color-mix(in_oklab,var(--ink)_18%,transparent)] hover:translate-y-[-1px] active:translate-y-0",
+    "border-transparent bg-[var(--ink)] text-[var(--bg)] shadow-[0_10px_30px_color-mix(in_oklab,var(--ink)_18%,transparent)] hover:shadow-[0_0_25px_color-mix(in_oklab,var(--ink)_40%,transparent)]",
   ghost:
-    "hairline bg-transparent text-[var(--ink)] hover:bg-[color-mix(in_oklab,var(--ink)_6%,transparent)]",
+    "hairline bg-transparent text-[var(--ink)] hover:bg-[color-mix(in_oklab,var(--ink)_6%,transparent)] hover:shadow-[0_0_20px_color-mix(in_oklab,var(--ink)_15%,transparent)]",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -38,7 +38,8 @@ export function Button({
       type={type}
       {...props}
     >
-      {children}
+      <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
+      <span className="relative z-20">{children}</span>
     </button>
   );
 }
@@ -58,7 +59,8 @@ export function ButtonLink({
 }) {
   return (
     <Link className={cn(base, variants[variant], sizes[size], className)} href={href} {...props}>
-      {children}
+      <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
+      <span className="relative z-20">{children}</span>
     </Link>
   );
 }

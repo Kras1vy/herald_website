@@ -55,7 +55,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   ];
 
   return (
-    <fieldset className={cn("inline-flex items-center gap-2", className)} aria-label="Theme">
+    <fieldset className={cn("inline-flex flex-col items-center gap-2", className)} aria-label="Theme">
       <legend className="sr-only">Theme</legend>
       {options.map((opt) => {
         const active = theme === opt.key;
@@ -65,7 +65,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             type="button"
             onClick={() => commit(opt.key)}
             className={cn(
-              "inline-flex h-10 w-10 items-center justify-center rounded-full border hairline transition",
+              "inline-flex h-8 w-8 items-center justify-center rounded-full border hairline transition-all duration-200",
               active
                 ? "bg-[var(--ink)] text-[var(--bg)] shadow-[0_10px_30px_color-mix(in_oklab,var(--ink)_18%,transparent)]"
                 : "bg-[var(--surface)]/60 text-[color:var(--muted)] hover:bg-[color-mix(in_oklab,var(--ink)_6%,transparent)]",

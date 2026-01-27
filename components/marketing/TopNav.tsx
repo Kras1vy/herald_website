@@ -23,18 +23,18 @@ export function TopNav({ className }: { className?: string }) {
         className,
       )}
     >
-      <Container className="h-16">
-        <div className="flex h-full items-center">
+      <Container className="h-auto lg:h-16">
+        <div className="flex flex-col h-full lg:flex-row items-start lg:items-center py-4 lg:py-0 gap-4 lg:gap-0">
           {/* Left: brand + nav */}
-          <div className="flex items-center gap-6">
-            <Link className="caps text-xs font-[var(--font-mono)] tracking-[0.28em]" href="/">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-6 w-full lg:w-auto">
+            <Link className="caps shrink-0 text-xs font-[var(--font-mono)] tracking-[0.28em]" href="/">
               Herald
             </Link>
 
-            <nav aria-label="Primary" className="hidden lg:block lg:ml-10">
-              <ol className="flex items-center gap-5 text-[0.7rem] text-[color:var(--muted)]">
+            <nav aria-label="Primary" className="hidden min-w-0 lg:block lg:ml-4 xl:ml-8">
+              <ol className="flex items-center gap-3 text-[0.7rem] text-[color:var(--muted)] xl:gap-4">
                 {items.map((item, idx) => (
-                  <li key={item.href} className="flex items-center gap-5">
+                  <li key={item.href} className="flex items-center gap-3 xl:gap-4">
                     {idx === 0 ? null : (
                       <span
                         aria-hidden="true"
@@ -43,7 +43,7 @@ export function TopNav({ className }: { className?: string }) {
                         •
                       </span>
                     )}
-                    <Link className="caps hover:text-[color:var(--ink)]" href={item.href}>
+                    <Link className="caps transition-colors duration-200 hover:text-[color:var(--ink)]" href={item.href}>
                       {item.label}
                     </Link>
                   </li>
@@ -53,9 +53,9 @@ export function TopNav({ className }: { className?: string }) {
           </div>
 
           {/* Right: actions */}
-          <div className="ml-auto mr-14 flex items-center gap-3 sm:mr-20">
+          <div className="flex items-center gap-2 sm:gap-3 lg:ml-auto lg:mr-14 xl:mr-20">
             <Link
-              className="caps text-xs text-[color:var(--muted)] hover:text-[color:var(--ink)]"
+              className="caps text-xs text-[color:var(--muted)] transition-colors duration-200 hover:text-[color:var(--ink)]"
               href="/materials"
             >
               Materials
@@ -67,12 +67,7 @@ export function TopNav({ className }: { className?: string }) {
         </div>
       </Container>
 
-      {/* Theme toggle pinned inside the container gutter (aligned with cards) */}
-      <div className="pointer-events-none absolute right-18 top-1/2 hidden -translate-y-1/2 lg:block sm:right-26">
-        <div className="pointer-events-auto">
-          <ThemeToggle />
-        </div>
-      </div>
+
     </header>
   );
 }
