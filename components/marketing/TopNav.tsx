@@ -14,6 +14,8 @@ const items = [
   { href: "/#security", label: "Security" },
 ];
 
+const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL;
+
 export function TopNav({ className }: { className?: string }) {
   return (
     <header
@@ -60,7 +62,7 @@ export function TopNav({ className }: { className?: string }) {
             >
               Materials
             </Link>
-            <ButtonLink className="whitespace-nowrap" href="/#contact" size="md">
+            <ButtonLink className="whitespace-nowrap" href={bookingUrl ?? "#contact"} size="md">
               Book a call
             </ButtonLink>
           </div>
