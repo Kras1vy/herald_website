@@ -18,34 +18,20 @@ const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL;
 
 export function TopNav({ className }: { className?: string }) {
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-20 border-b hairline bg-[var(--bg)]/85 backdrop-blur",
-        "relative",
-        className,
-      )}
-    >
+    <header className={cn("absolute w-full top-0 z-50 bg-transparent", className)}>
       <Container className="h-16">
         <div className="flex h-full items-center">
           {/* Left: brand + nav */}
-          <div className="flex items-center gap-6">
-            <Link className="caps text-xs font-[var(--font-mono)] tracking-[0.28em]" href="/">
+          <div className="flex items-center gap-8 text-white/90 font-medium">
+            <Link className="text-[0.95rem]" href="/">
               Herald
             </Link>
 
-            <nav aria-label="Primary" className="hidden lg:block lg:ml-10">
-              <ol className="flex items-center gap-5 text-[0.7rem] text-[color:var(--muted)]">
-                {items.map((item, idx) => (
-                  <li key={item.href} className="flex items-center gap-5">
-                    {idx === 0 ? null : (
-                      <span
-                        aria-hidden="true"
-                        className="text-[color:color-mix(in_oklab,var(--ink)_22%,transparent)]"
-                      >
-                        •
-                      </span>
-                    )}
-                    <Link className="caps hover:text-[color:var(--ink)]" href={item.href}>
+            <nav aria-label="Primary" className="hidden lg:block lg:ml-6">
+              <ol className="flex items-center gap-8 text-[0.85rem]">
+                {items.map((item) => (
+                  <li key={item.href}>
+                    <Link className="hover:text-white transition" href={item.href}>
                       {item.label}
                     </Link>
                   </li>
@@ -55,15 +41,13 @@ export function TopNav({ className }: { className?: string }) {
           </div>
 
           {/* Right: actions */}
-          <div className="ml-auto mr-14 flex items-center gap-3 sm:mr-20">
-            <Link
-              className="caps text-xs text-[color:var(--muted)] hover:text-[color:var(--ink)]"
-              href="/materials"
+          <div className="ml-auto flex items-center">
+            <ButtonLink
+              className="whitespace-nowrap bg-white text-black font-medium border-transparent hover:bg-white/90 shadow-md h-10 px-5 text-sm"
+              href={bookingUrl ?? "#contact"}
+              size="md"
             >
-              Materials
-            </Link>
-            <ButtonLink className="whitespace-nowrap" href={bookingUrl ?? "#contact"} size="md">
-              Book a call
+              Book A Call &rarr;
             </ButtonLink>
           </div>
         </div>
