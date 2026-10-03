@@ -1,49 +1,77 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-
 import { BookingEmbed } from "@/components/marketing/BookingEmbed";
-import { Container } from "@/components/ui/Container";
+import { ContactForm } from "@/components/marketing/ContactForm";
 
+export const metadata: Metadata = { title: "Meet Herald — Request a walkthrough" };
 export default function BookPage() {
-  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL;
-
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "sales@heraldlabs.ca";
+  // Opt in only after verifying the current scheduling URL. The legacy URL is inactive.
+  const bookingUrl =
+    process.env.NEXT_PUBLIC_BOOKING_ENABLED === "true"
+      ? process.env.NEXT_PUBLIC_BOOKING_URL
+      : undefined;
+  const canSend =
+    process.env.CONTACT_FORM_ENABLED === "true" &&
+    Boolean(
+      process.env.RESEND_API_KEY &&
+        (process.env.CONTACT_TO_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+    );
   return (
-    <div className="border-b hairline">
-      <Container className="py-14 sm:py-20">
-        <div className="grid gap-8">
-          <div className="grid gap-4">
-            <div className="label text-[0.65rem] text-neutral-600">Booking</div>
-            <h1 className="text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl">
-              Book a call.
-            </h1>
-            <p className="max-w-prose text-sm text-neutral-700 sm:text-base">
-              Choose a time slot. You’ll receive a calendar invite and confirmation.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-700">
-              <Link
-                className="caps underline decoration-black/20 hover:decoration-black/50"
-                href="/#contact"
-              >
-                Back to homepage
-              </Link>
-              {bookingUrl ? (
-                <>
-                  <span className="text-neutral-300">•</span>
-                  <a
-                    className="caps underline decoration-black/20 hover:decoration-black/50"
-                    href={bookingUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open in new tab
-                  </a>
-                </>
-              ) : null}
+    <section className="booking-page section-shell">
+      <div className="booking-intro">
+        <Link href="/" className="button-text">
+          ← Back to Herald
+        </Link>
+        <span className="section-caption">A focused conversation</span>
+        <h1>
+          Let’s bring your
+          <br />
+          workflow into focus.
+        </h1>
+        <p>
+          Tell us what your team is working on. We’ll arrange a walkthrough around the credit or
+          banking workflows that matter to you.
+        </p>
+        <ul>
+          <li>
+            <span>01</span>See the platform in action
+          </li>
+          <li>
+            <span>02</span>Walk through your team’s needs
+          </li>
+          <li>
+            <span>03</span>Discuss the next step together
+          </li>
+        </ul>
+      </div>
+      <div className="booking-contact">
+        <span className="small-brand">h.</span>
+        <h2>Meet Herald.</h2>
+        <p>Bank or company, start here.</p>
+        {canSend ? (
+          <ContactForm contactEmail={contactEmail} />
+        ) : (
+          <>
+            <a
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent("Herald walkthrough request")}&body=${encodeURIComponent("Hi Herald team,\n\nI’d like to arrange a walkthrough.\n\nOrganization: \nMy role: \nWhat we’d like to explore: \nPreferred times: \n\nThank you.")}`}
+              className="button-primary"
+            >
+              Request a walkthrough <span aria-hidden="true">↗</span>
+            </a>
+            <div className="booking-email">
+              <span>Or write to us directly</span>
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
             </div>
-          </div>
-
+            <small>Opens your email app with a draft. You choose when to send.</small>
+          </>
+        )}
+      </div>
+      {bookingUrl ? (
+        <div className="booking-calendar">
           <BookingEmbed url={bookingUrl} />
         </div>
-      </Container>
-    </div>
+      ) : null}
+    </section>
   );
 }

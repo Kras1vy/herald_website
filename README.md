@@ -41,7 +41,7 @@ NEXT_PUBLIC_BOOKING_URL=
 NEXT_PUBLIC_CONTACT_EMAIL=hamza@heraldlabs.ca
 
 
-RESEND_API_KEY='re_PEx2ZRi7_8HotAkeLCypucMmxNqYc251Y'
+RESEND_API_KEY='<your-server-side-key>'
 ```
 ```bash
 pnpm i
@@ -62,3 +62,17 @@ Then open `http://localhost:3000`.
 
 - **`pnpm: command not found`**: install pnpm via Corepack or npm (see above).
 - **Wrong pnpm version**: run `corepack prepare pnpm@10.28.1 --activate`.
+
+
+## Cinematic landing redesign
+
+- `/` and `/banks`: bank landing, document intelligence, covenant/risk workflows and portfolio context.
+- `/companies` and `/business`: company landing, bank requests, verification, messaging and financing.
+- `/book`: demo inquiry with email fallback. The existing contact form appears only when `CONTACT_FORM_ENABLED=true` and server-side email delivery is configured and verified. Email compose is the default.
+- Calendar embeds are opt-in: set `NEXT_PUBLIC_BOOKING_ENABLED=true` **only after verifying** `NEXT_PUBLIC_BOOKING_URL`. The legacy Calendly URL returned an invalid-URL page during review.
+
+The design uses Herald's green/sage palette, a procedural Three.js sculpture, GSAP scroll storytelling, keyboard-accessible workflow tabs and interactive sample scenarios. Demo data is explicitly illustrative; the site makes no claims about certifications, customer counts or measured savings. The local uncommitted `landing/companies` copy was reviewed as product reference but not overwritten.
+
+Motion respects `prefers-reduced-motion`. The hero includes a pause control, the 3D renderer pauses off screen, and a CSS sculpture remains available without WebGL. Desktop pinning runs only on sufficiently tall/wide screens; smaller screens use direct controls.
+
+Validation: `pnpm exec tsc --noEmit`, `pnpm build`, and Biome checks for changed files. Browser review covers desktop/mobile layout, audience navigation, workflow tabs and arrow-key controls, scenario switching, FAQ, menu and the demo inquiry route. No test emails or bookings are sent.

@@ -1,19 +1,45 @@
-import { Footer } from "@/components/marketing/Footer";
-import { TopNav } from "@/components/marketing/TopNav";
-import { WordmarkRail } from "@/components/marketing/WordmarkRail";
+import Link from "next/link";
+import Header, { Brand } from "@/components/experience/Header";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "sales@heraldlabs.ca";
   return (
-    <div className="min-h-dvh">
-      <TopNav />
-      <div className="grid min-h-[calc(100svh-4.25rem)] grid-cols-1 lg:grid-cols-[160px_1fr]">
-        <WordmarkRail />
-        <main>
-          {children}
-          <Footer email={email} />
-        </main>
-      </div>
-    </div>
+    <>
+      <Header />
+      <main id="main">{children}</main>
+      <footer className="site-footer">
+        <div className="footer-top">
+          <div>
+            <Link href="/" aria-label="Herald home">
+              <Brand />
+            </Link>
+            <p>
+              Clarity for the relationships
+              <br />
+              that move business forward.
+            </p>
+          </div>
+          <div>
+            <span>Explore</span>
+            <Link href="/banks">For banks</Link>
+            <Link href="/companies">For companies</Link>
+            <Link href="/materials">Materials</Link>
+          </div>
+          <div>
+            <span>Start a conversation</span>
+            <Link href="/book">Book a walkthrough ↗</Link>
+            <a href={`mailto:${email}`}>{email}</a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Herald Labs</span>
+          <span>Built in Canada. Made for connection.</span>
+          <div>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }

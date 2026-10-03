@@ -18,11 +18,11 @@ export default function MaterialsPage() {
         <div className="grid gap-6">
           <div className="label text-[0.65rem] text-neutral-600">Materials</div>
           <h1 className="text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl">
-            Marketing assets to support evaluation and procurement.
+            Take a closer look at Herald.
           </h1>
           <p className="max-w-prose text-sm text-neutral-700 sm:text-base">
-            Keep this page as a clean hub your boss can open during calls. Replace placeholder links
-            with PDFs, Notion pages, or secure downloads.
+            Request an overview or start a conversation about your evaluation. We’ll share the
+            available materials and discuss the questions that matter to your team.
           </p>
         </div>
 
@@ -59,14 +59,6 @@ export default function MaterialsPage() {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="mt-12 text-xs text-neutral-600">
-          Tip: For bank buyers, usually the fastest path is{" "}
-          <span className="font-[var(--font-mono)]">
-            Deck → One‑pager → Security summary → Demo
-          </span>
-          .
         </div>
       </Container>
     </div>
