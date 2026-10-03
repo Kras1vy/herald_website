@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import HeraldMark from "./HeraldMark";
 
 const bankScenarios = [
   {
@@ -156,7 +157,9 @@ export default function SignalDesk({ companies }: { companies: boolean }) {
         </div>
         <div className="desk-connector" aria-hidden="true">
           <i />
-          <span>h.</span>
+          <span>
+            <HeraldMark />
+          </span>
           <i />
         </div>
         <div className="desk-action">

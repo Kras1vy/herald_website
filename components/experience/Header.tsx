@@ -3,14 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import HeraldMark from "./HeraldMark";
+
 export function Brand() {
   return (
     <span className="brand">
-      <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <path d="M3 5h6v8h12V5h6v20h-6v-8H9v8H3z" fill="currentColor" />
-        <path d="m12 3 6 3v18l-6 3z" fill="currentColor" opacity=".45" />
-      </svg>
-      herald<span className="brand-period">®</span>
+      <HeraldMark />
+      herald
     </span>
   );
 }

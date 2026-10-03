@@ -2692,3 +2692,98 @@ body {
     margin-bottom: 30px;
   }
 }
+/* Original Herald artwork, optically framed around the H (not the subtitle). */
+.herald-mark {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  width: 30px;
+  aspect-ratio: 724 / 618;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  mix-blend-mode: multiply;
+}
+.herald-mark img {
+  position: absolute;
+  width: 173.20442%;
+  max-width: none;
+  height: auto;
+  left: -36.74033%;
+  top: -45.79288%;
+  pointer-events: none;
+  user-select: none;
+}
+.brand {
+  gap: 11px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+.brand > .herald-mark {
+  width: 29px;
+  margin-right: 1px;
+}
+.sculpture-center > .herald-mark {
+  width: 64px;
+  opacity: 0.83;
+}
+.small-brand {
+  display: inline-flex;
+  align-items: center;
+}
+.small-brand > .herald-mark {
+  width: 21px;
+}
+.network-center {
+  padding-right: 0;
+}
+.network-center > .herald-mark {
+  width: 28px;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+.connection-hub {
+  padding-right: 0;
+}
+.connection-hub > .herald-mark {
+  width: 44px;
+}
+.desk-connector > span {
+  padding-right: 0;
+}
+.desk-connector .herald-mark {
+  width: 18px;
+}
+.booking-contact > .small-brand > .herald-mark {
+  width: 40px;
+}
+@media (max-width: 800px) {
+  .brand > .herald-mark {
+    width: 25px;
+  }
+  .network-center > .herald-mark {
+    width: 23px;
+  }
+  .desk-connector .herald-mark {
+    width: 14px;
+  }
+}
+@media (max-width: 540px) {
+  .brand {
+    gap: 8px;
+  }
+  .brand > .herald-mark {
+    width: 22px;
+  }
+  .sculpture-center > .herald-mark {
+    width: 48px;
+  }
+  .network-center > .herald-mark {
+    width: 28px;
+  }
+  .connection-hub > .herald-mark {
+    width: 33px;
+  }
+}
+.sculpture-center {
+  mix-blend-mode: multiply;
+}

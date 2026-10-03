@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import HeraldMark from "./HeraldMark";
 import SignalDesk from "./SignalDesk";
 
 const SignalSculpture = dynamic(() => import("./SignalSculpture"), { ssr: false });
@@ -148,7 +149,9 @@ function ProductStage({ step, companies }: { step: number; companies: boolean })
       <div className="stage-layer intelligence-layer" aria-hidden={step !== 1}>
         <div className="intelligence-card">
           <div className="panel-header">
-            <span className="small-brand">h.</span>
+            <span className="small-brand">
+              <HeraldMark />
+            </span>
             <span>{companies ? "Requests & next steps" : "Agreement intelligence"}</span>
             <span className="status-pill">{companies ? "In progress" : "For review"}</span>
           </div>
@@ -185,7 +188,9 @@ function ProductStage({ step, companies }: { step: number; companies: boolean })
       <div className="stage-layer portfolio-layer" aria-hidden={step !== 2}>
         <div className="portfolio-card">
           <div className="panel-header">
-            <span className="small-brand">h.</span>
+            <span className="small-brand">
+              <HeraldMark />
+            </span>
             <span>{companies ? "Your financing" : "Portfolio overview"}</span>
             <span className="status-pill">Sample data</span>
           </div>
@@ -480,7 +485,7 @@ export default function Landing({
             <div className="orbital-orbit orbit-two" />
             <SignalSculpture paused={paused} />
             <div className="sculpture-center">
-              <span>h.</span>
+              <HeraldMark />
             </div>
             <div className="signal-label label-source">
               <span className="label-square" /> {companies ? "Your documents" : "Source documents"}
@@ -661,7 +666,9 @@ export default function Landing({
               <div className={`feature-visual visual-${type}`} aria-hidden="true">
                 {index === 0 ? (
                   <>
-                    <div className="network-center">h.</div>
+                    <div className="network-center">
+                      <HeraldMark />
+                    </div>
                     <div className="network-node n1">{companies ? "Bank A" : "Borrower"}</div>
                     <div className="network-node n2">{companies ? "Bank B" : "Facility"}</div>
                     <div className="network-node n3">{companies ? "Bank C" : "Portfolio"}</div>
@@ -739,7 +746,9 @@ export default function Landing({
               <b>The bank</b>
               <small>Insight & oversight</small>
             </div>
-            <div className="connection-hub">h.</div>
+            <div className="connection-hub">
+              <HeraldMark />
+            </div>
             <div className="connection-end">
               <span className="building-icon" aria-hidden="true">
                 ▦

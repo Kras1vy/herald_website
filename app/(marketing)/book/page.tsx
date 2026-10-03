@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeraldMark from "@/components/experience/HeraldMark";
 import { BookingEmbed } from "@/components/marketing/BookingEmbed";
 import { ContactForm } from "@/components/marketing/ContactForm";
 
@@ -46,7 +47,9 @@ export default function BookPage() {
         </ul>
       </div>
       <div className="booking-contact">
-        <span className="small-brand">h.</span>
+        <span className="small-brand">
+          <HeraldMark />
+        </span>
         <h2>Meet Herald.</h2>
         <p>Bank or company, start here.</p>
         {canSend ? (
