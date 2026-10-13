@@ -2,14 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-
-import HeraldMark from "./HeraldMark";
+import HeraldWordmark from "./HeraldWordmark";
 
 export function Brand() {
   return (
-    <span className="brand">
-      <HeraldMark />
-      herald
+    <span className="brand" role="img" aria-label="herald">
+      <HeraldWordmark />
     </span>
   );
 }
@@ -21,28 +19,30 @@ export default function Header() {
     if (pathname && !window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
   return (
-    <header className="site-header">
+    <header
+      className={`site-header audience-header ${companies ? "business-header" : "bank-header"}`}
+    >
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <div className="header-inner">
-        <Link href="/" aria-label="Herald home" onClick={() => setOpen(false)}>
+        <Link
+          href={companies ? "/companies" : "/"}
+          aria-label="Herald home"
+          onClick={() => setOpen(false)}
+        >
           <Brand />
         </Link>
-        <nav className="audience-nav" aria-label="Who Herald is for">
-          <Link href="/banks" aria-current={!companies ? "page" : undefined}>
-            For banks
-          </Link>
-          <Link href="/companies" aria-current={companies ? "page" : undefined}>
-            For companies
-          </Link>
-        </nav>
+        <span className="brand-audience">{companies ? "for business" : "for banks"}</span>
+        <Link className="audience-crosslink" href={companies ? "/banks" : "/companies"}>
+          {companies ? "For banks" : "For companies"} <span aria-hidden="true">↗</span>
+        </Link>
         <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
           <Link
             href={`${companies ? "/companies" : "/banks"}#platform`}
             onClick={() => setOpen(false)}
           >
-            The platform
+            {companies ? "Your workspace" : "The platform"}
           </Link>
           <Link
             href={`${companies ? "/companies" : "/banks"}#questions`}
@@ -50,8 +50,12 @@ export default function Header() {
           >
             Questions
           </Link>
-          <Link className="nav-cta" href="/book" onClick={() => setOpen(false)}>
-            Let’s talk <span aria-hidden="true">↗</span>
+          <Link
+            className="nav-cta"
+            href={companies ? "/companies#get-started" : "/book"}
+            onClick={() => setOpen(false)}
+          >
+            {companies ? "Get started" : "Book a walkthrough"} <span aria-hidden="true">↗</span>
           </Link>
         </nav>
         <button

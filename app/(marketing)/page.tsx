@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Landing from "@/components/experience/Landing";
 
 export const metadata: Metadata = {
-  title: "Herald for Banks — Credit, in clear view",
+  title: "Herald for Banks — The connected credit lifecycle",
   description:
-    "Connect credit agreements, covenant monitoring, borrower requests and portfolio oversight. Herald gives commercial lending teams a clearer view of the credit lifecycle.",
+    "Connect company onboarding, KYC, credit requests, underwriting and ongoing monitoring. One platform for banks and the companies they serve.",
 };
 export default function HomePage() {
   return (

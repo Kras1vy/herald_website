@@ -1,0 +1,338 @@
+.page {
+  min-height: 100svh;
+  color: #252e28;
+  background: #f4f1e8;
+}
+.previewBar {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 3%;
+  color: #737466;
+  background: #e9e7db;
+  font-size: 9px;
+}
+.previewBar > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.09em;
+}
+.previewBar i {
+  width: 4px;
+  height: 4px;
+  background: #758361;
+  border-radius: 50%;
+}
+.previewBar a span {
+  margin-left: 10px;
+}
+.masthead {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  border-bottom: 1px solid #d9d6cb;
+}
+.wordmark {
+  display: block;
+  width: 110px;
+  color: #303c30;
+}
+.wordmark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.workspace {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  color: #707664;
+}
+.layout {
+  position: relative;
+  min-height: calc(100svh - 126px);
+}
+.spine {
+  position: absolute;
+  top: 55px;
+  bottom: 90px;
+  left: 3%;
+  width: 150px;
+  border-left: 1px solid #d6d3c6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.spine span {
+  writing-mode: vertical-rl;
+  font-size: clamp(74px, 8.5vw, 125px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: #c1c1b3;
+  user-select: none;
+}
+.formSide {
+  min-height: calc(100svh - 126px);
+  display: flex;
+  flex-direction: column;
+  padding: 60px 5% 0;
+}
+.formWrap {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: 30px 0 45px;
+}
+.sectionLabel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: #727864;
+  margin-bottom: 25px;
+}
+.sectionLabel > span {
+  height: 1px;
+  width: 35px;
+  background: #c8ccbd;
+}
+.formWrap h1 {
+  text-align: center;
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+.intro {
+  text-align: center;
+  margin: 0 0 40px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #74786a;
+}
+.formWrap label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #424e3c;
+  font-weight: 550;
+}
+.formWrap input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border: 1px solid #bfc5b3;
+  border-radius: 8px;
+  background: #faf8f0;
+  padding: 0 15px;
+  color: #46523e;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.formWrap input:focus {
+  border-color: #4e7153;
+  box-shadow: 0 0 0 3px #4e715318;
+}
+.passwordLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+.passwordLabel button {
+  border: 0;
+  background: none;
+  font-size: 11px;
+  color: #546b48;
+  padding: 5px 0 10px;
+}
+.passwordField {
+  position: relative;
+}
+.passwordField input {
+  padding-right: 52px;
+}
+.passwordField button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 52px;
+  width: 48px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: #6f7d60;
+}
+.passwordField svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.submit {
+  width: 100%;
+  height: 52px;
+  background: #294b37;
+  color: #f6f7e9;
+  border: 0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  margin-top: 25px;
+  font-size: 12px;
+  font-weight: 550;
+  transition: background 0.2s;
+}
+.submit:hover {
+  background: #193a28;
+}
+.submit span {
+  font-size: 23px;
+  font-weight: 400;
+}
+.previewNote {
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+  color: #777e6b;
+}
+.notice {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #3f623a;
+  margin-top: 12px;
+}
+.notice:empty {
+  display: none;
+}
+.accessNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-top: 1px solid #d8d9cd;
+  padding-top: 20px;
+  margin-top: 28px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.accessNote > span {
+  color: #788769;
+  font-size: 20px;
+}
+.accessNote p {
+  margin: 0;
+}
+.accessNote p span {
+  color: #747c68;
+  font-size: 11px;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #d9d6cb;
+  min-height: 65px;
+  font-size: 10px;
+  color: #737966;
+}
+.footer > div {
+  display: flex;
+  gap: 24px;
+}
+@media (min-width: 1600px) {
+  .formWrap {
+    max-width: 420px;
+  }
+}
+@media (max-width: 900px) {
+  .spine {
+    width: 90px;
+    left: 3%;
+  }
+  .spine span {
+    font-size: 70px;
+  }
+  .formWrap {
+    margin-left: auto;
+    margin-right: auto;
+    transform: translateX(30px);
+  }
+}
+@media (max-width: 650px) {
+  .previewBar {
+    font-size: 8px;
+    padding: 10px 6%;
+  }
+  .previewBar a span {
+    margin-left: 3px;
+  }
+  .masthead {
+    height: 77px;
+    padding: 0 7%;
+  }
+  .wordmark {
+    width: 102px;
+  }
+  .workspace {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+  .spine {
+    display: none;
+  }
+  .layout,
+  .formSide {
+    min-height: calc(100svh - 111px);
+  }
+  .formSide {
+    padding: 30px 7% 0;
+  }
+  .formWrap {
+    transform: none;
+    padding: 25px 0 40px;
+  }
+  .formWrap h1 {
+    font-size: 38px;
+  }
+  .intro {
+    margin-bottom: 32px;
+  }
+  .sectionLabel {
+    font-size: 9px;
+    margin-bottom: 23px;
+  }
+  .formWrap input {
+    font-size: 16px;
+  }
+  .footer {
+    min-height: 65px;
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formWrap input,
+  .submit {
+    transition: none;
+  }
+}

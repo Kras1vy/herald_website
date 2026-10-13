@@ -2,14 +2,12 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-
+import AudienceHero from "./AudienceHero";
 import HeraldMark from "./HeraldMark";
 import SignalDesk from "./SignalDesk";
 
-const SignalSculpture = dynamic(() => import("./SignalSculpture"), { ssr: false });
 type Audience = "banks" | "companies";
 const bankSteps = [
   {
@@ -265,9 +263,7 @@ export default function Landing({
   const companies = audience === "companies";
   const root = useRef<HTMLDivElement>(null);
   const journey = useRef<HTMLElement>(null);
-  const scrollJourney = useRef<ScrollTrigger | null>(null);
   const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
   const steps = companies ? companySteps : bankSteps;
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -284,71 +280,47 @@ export default function Landing({
         });
         gsap.from(".hero-art", {
           opacity: 0,
-          scale: 0.86,
-          rotation: -8,
-          duration: 1.8,
+          y: 24,
+          duration: 0.9,
           ease: "power3.out",
           clearProps: "all",
         });
-        gsap.to(".hero-art-inner", {
-          y: 100,
-          rotation: 8,
-          ease: "none",
-          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
-        });
-        gsap.fromTo(
-          ".thesis-highlight",
-          { backgroundSize: "0% 100%" },
-          {
-            backgroundSize: "100% 100%",
-            ease: "none",
-            scrollTrigger: { trigger: ".thesis", start: "top 75%", end: "bottom 60%", scrub: true },
-          },
-        );
-        gsap.fromTo(
-          ".connection-line",
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".connection-section",
-              start: "top 80%",
-              end: "center 50%",
-              scrub: true,
+        if (!companies) {
+          gsap.fromTo(
+            ".thesis-highlight",
+            { backgroundSize: "0% 100%" },
+            {
+              backgroundSize: "100% 100%",
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".thesis",
+                start: "top 75%",
+                end: "bottom 60%",
+                scrub: true,
+              },
             },
-          },
-        );
+          );
+          gsap.fromTo(
+            ".connection-line",
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".connection-section",
+                start: "top 80%",
+                end: "center 50%",
+                scrub: true,
+              },
+            },
+          );
+        }
       }, root);
       return () => context.revert();
     });
-    media.add(
-      "(min-width: 1000px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const trigger = ScrollTrigger.create({
-          trigger: journey.current,
-          start: "top 100px",
-          end: "+=1100",
-          pin: true,
-          anticipatePin: 1,
-          onUpdate: (self) => setStep(Math.min(2, Math.floor(self.progress * 3))),
-        });
-        scrollJourney.current = trigger;
-        return () => {
-          trigger.kill();
-          scrollJourney.current = null;
-        };
-      },
-    );
     return () => media.revert();
-  }, []);
+  }, [companies]);
   function selectStep(index: number) {
-    const trigger = scrollJourney.current;
-    if (trigger)
-      window.scrollTo({
-        top: trigger.start + ((index + 0.15) / 3) * (trigger.end - trigger.start),
-        behavior: "instant",
-      });
     setStep(index);
   }
   const features = companies
@@ -402,7 +374,7 @@ export default function Landing({
         ],
         [
           "How do we get started?",
-          "Book a conversation with the Herald team. We’ll walk through your bank relationships, the workflows you need and the available onboarding path.",
+          "If your bank has invited you, open the invitation in your email and follow its link. If you cannot find it, ask your bank contact to resend it. If you are exploring Herald without an invitation, contact us about the available onboarding path.",
         ],
         [
           "Can we see it with our own workflow?",
@@ -412,7 +384,7 @@ export default function Landing({
     : [
         [
           "Where does Herald fit in our credit workflow?",
-          "Herald connects document analysis, borrower and facility records, covenant monitoring and portfolio analytics. In a walkthrough, we’ll map those capabilities to your current process and identify what needs to connect to your existing systems.",
+          "Herald connects company onboarding and KYC information, credit requests and underwriting assessments, facility records and ongoing monitoring. In a walkthrough, we’ll map those capabilities to your current process and identify what needs to connect to your existing systems.",
         ],
         [
           "Does Herald replace our core banking system?",
@@ -428,109 +400,28 @@ export default function Landing({
         ],
         [
           "What happens in a demo?",
-          "We walk through a borrower record, document analysis and portfolio monitoring, then discuss your workflow and evaluation criteria. Bring your questions about implementation, data and reporting.",
+          "We walk through company onboarding, a credit request and underwriting assessment, then ongoing facility and portfolio monitoring. We tailor the conversation to your workflow and evaluation criteria. Bring your questions about implementation, data and reporting.",
         ],
       ];
   return (
     <div
       ref={root}
-      className={`experience ${companies ? "company-experience" : "bank-experience"} ${paused ? "motion-paused" : ""}`}
+      className={`experience ${companies ? "company-experience" : "bank-experience"}`}
     >
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="hero-reveal audience-kicker">
-            <span className="signal-dot" />
-            {companies
-              ? "A clearer way to work with your banks"
-              : "Intelligence for the credit lifecycle"}
-          </div>
-          <h1 className="hero-reveal">
-            {companies ? (
-              <>
-                Business financing.
-                <br />
-                In clear view.
-              </>
-            ) : (
-              <>
-                Credit, in
-                <br />
-                clear view.
-              </>
-            )}
-          </h1>
-          <p className="hero-reveal hero-description">
-            {companies
-              ? "Answer bank requests, share documents and track your financing. One workspace. A lot less back-and-forth."
-              : "One workspace for credit agreements, covenant monitoring and borrower follow-ups. Know what needs attention across your portfolio."}
-          </p>
-          <div className="hero-reveal hero-actions">
-            <Link className="button-primary" href="/book">
-              {companies ? "Meet your new workspace" : "See Herald in action"}
-              <Arrow diagonal />
-            </Link>
-            <a className="button-text" href="#platform">
-              Explore the platform <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-          <div className="hero-reveal hero-footnote">
-            {companies
-              ? "Built around your banking relationships."
-              : "For commercial lending, credit and portfolio teams."}
-          </div>
-        </div>
-        <div className="hero-art">
-          <div className="hero-art-inner">
-            <div className="orbital-orbit orbit-one" />
-            <div className="orbital-orbit orbit-two" />
-            <SignalSculpture paused={paused} />
-            <div className="sculpture-center">
-              <HeraldMark />
-            </div>
-            <div className="signal-label label-source">
-              <span className="label-square" /> {companies ? "Your documents" : "Source documents"}
-            </div>
-            <div className="signal-label label-intelligence">
-              <span className="label-square" />{" "}
-              {companies ? "Your financing" : "Connected intelligence"}
-              <span className="signal-dot" />
-            </div>
-            <span className="orbital-coordinate coordinate-one">Clarity at every stage</span>
-          </div>
-          <button
-            type="button"
-            className="motion-toggle"
-            aria-pressed={paused}
-            onClick={() => setPaused(!paused)}
-          >
-            <span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span>
-            {paused ? "Play motion" : "Pause motion"}
-          </button>
-        </div>
-        <div className="hero-bottom">
-          <span>
-            {companies
-              ? "Less back-and-forth. More forward."
-              : "A complete view. A more informed decision."}
-          </span>
-          <span>
-            Discover Herald <span aria-hidden="true">↓</span>
-          </span>
-        </div>
-      </section>
+      <AudienceHero companies={companies} />
       <section className="capability-strip" aria-label="Platform capabilities">
         {(companies
           ? [
+              "Onboarding & verification",
+              "Credit applications",
               "Bank relationships",
-              "Verification & documents",
-              "Requests & messages",
-              "Payments & deadlines",
+              "Financing & deadlines",
             ]
           : [
-              "Document intelligence",
-              "Borrower monitoring",
-              "Payment schedules",
-              "Covenants & risk actions",
+              "Onboarding & KYC",
+              "Credit & underwriting",
+              "Facilities & obligations",
+              "Monitoring & follow-up",
             ]
         ).map((item, index) => (
           <span key={item}>
@@ -541,42 +432,147 @@ export default function Landing({
           </span>
         ))}
       </section>
-      <section className="thesis section-shell">
-        <div className="section-caption">
-          {companies ? "A little less complexity." : "Credit is complex."}
-          <br />
-          {companies ? "A lot more perspective." : "Clarity is a choice."}
-        </div>
-        <div>
-          <h2>
-            {companies ? (
-              <>
-                Your next move shouldn’t
-                <br className="desktop-break" /> get lost in{" "}
-                <span className="thesis-highlight">the back-and-forth.</span>
-              </>
-            ) : (
-              <>
-                The full story is there.
-                <br />
-                See how <span className="thesis-highlight">it all connects.</span>
-              </>
-            )}
-          </h2>
-          <p>
+      {!companies && (
+        <section
+          className="lifecycle-section section-shell"
+          id="platform"
+          aria-labelledby="lifecycle-title"
+        >
+          <div className="lifecycle-heading">
+            <span className="section-caption">The relationship, end to end</span>
+            <h2 id="lifecycle-title">
+              {companies ? (
+                <>
+                  From getting started.
+                  <br />
+                  To moving forward.
+                </>
+              ) : (
+                <>
+                  Before the decision.
+                  <br />
+                  Beyond the approval.
+                </>
+              )}
+            </h2>
+            <p>
+              {companies
+                ? "One place to prepare, apply and stay connected with banks that use Herald."
+                : "The credit relationship starts long before a covenant test. Keep the context connected at every stage."}
+            </p>
+          </div>
+          <div className="lifecycle-grid">
+            {(companies
+              ? [
+                  [
+                    "Get connected",
+                    "Onboarding & verification",
+                    "Build your company profile, provide verification information and respond to your bank’s onboarding requests.",
+                  ],
+                  [
+                    "Move an application forward",
+                    "Applications & documents",
+                    "Track your credit applications and keep requested documents connected to the right bank and request.",
+                  ],
+                  [
+                    "See your financing",
+                    "Facilities & obligations",
+                    "Keep your financing information, bank relationships and upcoming obligations in view.",
+                  ],
+                  [
+                    "Stay in the conversation",
+                    "Reporting & follow-up",
+                    "Share updates, respond to requests and keep the conversation with your banking team in context.",
+                  ],
+                ]
+              : [
+                  [
+                    "Know the company",
+                    "Onboarding & KYC",
+                    "Bring company information, ownership, verification status and document requests into the relationship.",
+                  ],
+                  [
+                    "Build the credit view",
+                    "Credit & underwriting",
+                    "Connect credit requests with financials, analyst assessments, risks and mitigants. Your team owns the judgment.",
+                  ],
+                  [
+                    "Keep the terms connected",
+                    "Facilities & obligations",
+                    "Keep facility records, agreement terms, payment schedules and reporting obligations close to the borrower.",
+                  ],
+                  [
+                    "Stay ahead of change",
+                    "Monitoring & follow-up",
+                    "Review covenants, missing documents and overdue payments. Turn a signal into an accountable next step.",
+                  ],
+                ]
+            ).map(([title, label, description], index) => (
+              <article key={label} className="lifecycle-card">
+                <div className="lifecycle-number">
+                  0{index + 1}
+                  <span aria-hidden="true">↗</span>
+                </div>
+                <span className="lifecycle-label">{label}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="lifecycle-connection">
+            <span className="signal-dot" />
             {companies
-              ? "Documents in one thread. Requests in another. Deadlines in someone’s calendar. Herald brings the work around financing into one shared picture."
-              : "Agreements in folders. Financials in spreadsheets. Follow-ups in inboxes. Herald brings the information behind your credit relationships together, so your team can focus on what it means."}
-          </p>
-        </div>
-      </section>
-      <section className="journey-section section-shell" id="platform" ref={journey}>
+              ? "Your workspace connects to your bank’s workspace."
+              : "A bank workspace. A company workspace. A connected relationship."}
+          </div>
+        </section>
+      )}
+      {!companies && (
+        <section className="thesis section-shell">
+          <div className="section-caption">
+            {companies ? "A little less complexity." : "Credit is complex."}
+            <br />
+            {companies ? "A lot more perspective." : "Clarity is a choice."}
+          </div>
+          <div>
+            <h2>
+              {companies ? (
+                <>
+                  Your next move shouldn’t
+                  <br className="desktop-break" /> get lost in{" "}
+                  <span className="thesis-highlight">the back-and-forth.</span>
+                </>
+              ) : (
+                <>
+                  The full story is there.
+                  <br />
+                  See how <span className="thesis-highlight">it all connects.</span>
+                </>
+              )}
+            </h2>
+            <p>
+              {companies
+                ? "Documents in one thread. Requests in another. Deadlines in someone’s calendar. Herald brings the work around financing into one shared picture."
+                : "Agreements in folders. Financials in spreadsheets. Follow-ups in inboxes. Herald brings the information behind your credit relationships together, so your team can focus on what it means."}
+            </p>
+          </div>
+        </section>
+      )}
+      <section
+        className="journey-section section-shell"
+        id={companies ? "platform" : "agreement-example"}
+        ref={journey}
+      >
         <div className="journey-heading">
           <span className="section-caption">
-            {companies ? "Your workspace, connected" : "From evidence to perspective"}
+            {companies ? "Your workspace, connected" : "A closer look · Agreement intelligence"}
           </span>
           <h2>{companies ? "Everything moves together." : "Follow the signal."}</h2>
-          <p>Explore a {companies ? "company’s" : "borrower’s"} journey through Herald.</p>
+          <p>
+            {companies
+              ? "Explore your documents, requests and financing."
+              : "One example: follow an agreement from source document to ongoing review."}
+          </p>
         </div>
         <div className="journey-layout">
           <div className="journey-controls" role="tablist" aria-label="Explore the workflow">
@@ -721,91 +717,133 @@ export default function Landing({
           ))}
         </div>
       </section>
-      <SignalDesk companies={companies} />
-      <section className="connection-section">
-        <div className="section-shell connection-inner">
-          <div className="connection-heading">
-            <span className="section-caption">Two perspectives. One connection.</span>
+      {!companies && <SignalDesk companies={false} />}
+      {!companies && (
+        <section className="connection-section">
+          <div className="section-shell connection-inner">
+            <div className="connection-heading">
+              <span className="section-caption">Two perspectives. One connection.</span>
+              <h2>
+                {companies
+                  ? "Good relationships\nstart with clarity."
+                  : "Better credit starts\nwith better connections."}
+              </h2>
+              <p>
+                {companies
+                  ? "Give your team and your banks a clearer way to work together, from the first request to the next milestone."
+                  : "Connect the work inside your bank with the companies on the other side. Keep information moving and relationships in focus."}
+              </p>
+            </div>
+            <div className="connection-diagram">
+              <div className="connection-line" />
+              <div className="connection-end">
+                <span className="building-icon" aria-hidden="true">
+                  ▥
+                </span>
+                <b>The bank</b>
+                <small>Insight & oversight</small>
+              </div>
+              <div className="connection-hub">
+                <HeraldMark />
+              </div>
+              <div className="connection-end">
+                <span className="building-icon" aria-hidden="true">
+                  ▦
+                </span>
+                <b>The company</b>
+                <small>Context & confidence</small>
+              </div>
+            </div>
+            <Link href={companies ? "/banks" : "/companies"} className="connection-link">
+              Explore Herald for {companies ? "banks" : "companies"}
+              <Arrow />
+            </Link>
+          </div>
+        </section>
+      )}
+      {!companies && (
+        <section className="evaluation-section section-shell">
+          <div>
+            <span className="section-caption">
+              {companies ? "Start with your team" : "Built around your evaluation"}
+            </span>
             <h2>
-              {companies
-                ? "Good relationships\nstart with clarity."
-                : "Better credit starts\nwith better connections."}
+              {companies ? "Make the introduction." : "Trust starts with\nthe right questions."}
             </h2>
+          </div>
+          <div className="evaluation-copy">
             <p>
               {companies
-                ? "Give your team and your banks a clearer way to work together, from the first request to the next milestone."
-                : "Connect the work inside your bank with the companies on the other side. Keep information moving and relationships in focus."}
+                ? "Bring your current process. We’ll show you how Herald can bring your documents, banking relationships and financing into focus."
+                : "A banking platform needs more than a good first impression. Let’s walk through your workflow, your data requirements and the way your team makes decisions."}
+            </p>
+            <ul>
+              {(companies
+                ? [
+                    "A walkthrough of the company workspace",
+                    "Your bank relationships and document flow",
+                    "A clear conversation about getting started",
+                  ]
+                : [
+                    "A walkthrough mapped to your credit workflow",
+                    "Security and data-handling discussion",
+                    "Deployment, integration and evaluation planning",
+                  ]
+              ).map((item) => (
+                <li key={item}>
+                  <Check />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent(companies ? "Herald company workspace walkthrough" : "Herald evaluation and security materials")}`}
+              className="button-text"
+            >
+              {companies ? "Talk to our team" : "Request evaluation materials"}
+              <Arrow diagonal />
+            </a>
+          </div>
+        </section>
+      )}
+      {companies && (
+        <section className="company-start section-shell" id="get-started">
+          <div>
+            <span className="section-caption">A clear way in</span>
+            <h2>
+              Your next step
+              <br />
+              starts with an invitation.
+            </h2>
+            <p>
+              Your bank connects your company to Herald. Here’s how to get into the right workspace.
             </p>
           </div>
-          <div className="connection-diagram">
-            <div className="connection-line" />
-            <div className="connection-end">
-              <span className="building-icon" aria-hidden="true">
-                ▥
-              </span>
-              <b>The bank</b>
-              <small>Insight & oversight</small>
-            </div>
-            <div className="connection-hub">
-              <HeraldMark />
-            </div>
-            <div className="connection-end">
-              <span className="building-icon" aria-hidden="true">
-                ▦
-              </span>
-              <b>The company</b>
-              <small>Context & confidence</small>
-            </div>
+          <div className="start-path">
+            <span className="start-number">WITH AN INVITATION</span>
+            <h3>Already invited?</h3>
+            <p>
+              Open the invitation from your bank in your email and follow its link to connect your
+              company.
+            </p>
+            <small>Can’t find it? Ask your bank contact to send it again.</small>
           </div>
-          <Link href={companies ? "/banks" : "/companies"} className="connection-link">
-            Explore Herald for {companies ? "banks" : "companies"}
-            <Arrow />
-          </Link>
-        </div>
-      </section>
-      <section className="evaluation-section section-shell">
-        <div>
-          <span className="section-caption">
-            {companies ? "Start with your team" : "Built around your evaluation"}
-          </span>
-          <h2>
-            {companies ? "Make the introduction." : "Trust starts with\nthe right questions."}
-          </h2>
-        </div>
-        <div className="evaluation-copy">
-          <p>
-            {companies
-              ? "Bring your current process. We’ll show you how Herald can bring your documents, banking relationships and financing into focus."
-              : "A banking platform needs more than a good first impression. Let’s walk through your workflow, your data requirements and the way your team makes decisions."}
-          </p>
-          <ul>
-            {(companies
-              ? [
-                  "A walkthrough of the company workspace",
-                  "Your bank relationships and document flow",
-                  "A clear conversation about getting started",
-                ]
-              : [
-                  "A walkthrough mapped to your credit workflow",
-                  "Security and data-handling discussion",
-                  "Deployment, integration and evaluation planning",
-                ]
-            ).map((item) => (
-              <li key={item}>
-                <Check />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <a
-            href={`mailto:${contactEmail}?subject=${encodeURIComponent(companies ? "Herald company workspace walkthrough" : "Herald evaluation and security materials")}`}
-            className="button-text"
-          >
-            {companies ? "Talk to our team" : "Request evaluation materials"}
-            <Arrow diagonal />
-          </a>
-        </div>
-      </section>
+          <div className="start-path">
+            <span className="start-number">WITHOUT AN INVITATION</span>
+            <h3>Exploring Herald?</h3>
+            <p>
+              Tell us which banking workflows you’d like to bring together. We’ll explain the
+              available onboarding path.
+            </p>
+            <a
+              className="button-text"
+              href={`mailto:${contactEmail}?subject=Herald%20for%20my%20company`}
+            >
+              Ask about getting started <Arrow diagonal />
+            </a>
+          </div>
+        </section>
+      )}
       <section className="questions-section section-shell" id="questions">
         <div>
           <span className="section-caption">A few things worth knowing</span>
@@ -844,11 +882,15 @@ export default function Landing({
             </>
           )}
         </h2>
-        <Link href="/book" className="button-primary">
-          {companies ? "Let’s meet" : "Let’s talk credit"}
+        <Link href={companies ? "#get-started" : "/book"} className="button-primary">
+          {companies ? "Find your next step" : "Let’s talk credit"}
           <Arrow diagonal />
         </Link>
-        <p>A focused conversation. A walkthrough built around you.</p>
+        <p>
+          {companies
+            ? "Connected to your bank. Built around your business."
+            : "A focused conversation. A walkthrough built around you."}
+        </p>
       </section>
     </div>
   );

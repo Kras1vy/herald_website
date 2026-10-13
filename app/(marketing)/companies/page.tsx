@@ -3,7 +3,7 @@ import Landing from "@/components/experience/Landing";
 export const metadata: Metadata = {
   title: "Herald for Companies — Your banks, in clear view",
   description:
-    "One connected workspace for your bank relationships, company documents, financing and requests. Work with banks that use Herald.",
+    "One workspace for onboarding, verification, credit applications and ongoing financing. Stay connected with banks that use Herald.",
 };
 export default function CompaniesPage() {
   return (
