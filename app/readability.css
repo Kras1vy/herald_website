@@ -1,0 +1,555 @@
+/* Shared marketing type scale and alignment, including narrow screens. */
+.section-caption,
+.brand-audience,
+.audience-crosslink,
+.main-nav,
+.nav-cta,
+.button-primary,
+.button-text,
+.menu-toggle {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.bank-hero .audience-kicker,
+.business-hero-copy .audience-kicker,
+.lifecycle-label,
+.start-number {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.bank-hero-text > p,
+.business-hero-copy > p,
+.thesis p,
+.journey-heading p,
+.lifecycle-heading > p,
+.feature-intro > p,
+.connection-heading p,
+.evaluation-copy > p,
+.desk-heading > p,
+.booking-intro > p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: #56634f;
+}
+.bank-hero-text > p {
+  color: #d4dfd0;
+}
+.bank-hero-signoff,
+.business-hero-copy > small {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.capability-strip {
+  gap: 24px;
+  padding-block: 30px;
+}
+.capability-strip > span {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  justify-content: start;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.capability-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  font-size: 26px;
+  line-height: 1;
+}
+.lifecycle-grid {
+  grid-template-rows: auto auto auto auto;
+  row-gap: 16px;
+}
+.lifecycle-card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  padding: 28px 24px;
+  min-width: 0;
+}
+.lifecycle-card:first-child {
+  padding-left: 24px;
+}
+.lifecycle-card h3 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+}
+.lifecycle-card p,
+.feature > p,
+.company-start p,
+.start-path small,
+.evaluation-copy li,
+.faq-list details p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #56634f;
+}
+.journey-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  gap: 16px;
+  padding-block: 28px;
+}
+.step-number {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  color: #617353;
+}
+.step-content {
+  min-width: 0;
+  gap: 16px;
+}
+.step-label {
+  font-size: 16px;
+  line-height: 24px;
+}
+.step-content strong {
+  font-size: 28px;
+  line-height: 1.25;
+}
+.step-description {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.active .step-description {
+  max-height: 320px;
+}
+.step-arrow {
+  margin: 0;
+  line-height: 24px;
+}
+.feature h3 {
+  font-size: 25px;
+  line-height: 1.3;
+}
+.feature-visual {
+  height: 240px;
+}
+/* Node centers and SVG endpoints share the same percentage coordinates. */
+.network-node {
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+.n1 {
+  left: 18%;
+  top: 24%;
+  right: auto;
+  bottom: auto;
+}
+.n2 {
+  left: 82%;
+  top: 42%;
+  right: auto;
+  bottom: auto;
+}
+.n3 {
+  left: 26%;
+  top: 78%;
+  right: auto;
+  bottom: auto;
+}
+.network-center {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+}
+.feature-visual svg {
+  z-index: 1;
+}
+.feature-visual .network-center svg {
+  position: static;
+  width: 32px;
+  height: 42px;
+  color: inherit;
+}
+.mini-document > span,
+.mini-document > div,
+.calendar-preview > span,
+.calendar-event {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.calendar-week,
+.calendar-dates {
+  font-size: 14px;
+}
+.company-start {
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+.start-path {
+  padding-top: 0;
+}
+.start-path h3 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 24px 0 16px;
+}
+.desk-tabs {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.desk-tabs button {
+  font-size: 16px;
+  padding: 16px 20px;
+  min-height: 52px;
+  color: #43583b;
+}
+.desk-source-heading,
+.desk-source-body > span,
+.desk-action-top,
+.desk-owner b {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.desk-source-body small,
+.desk-source-footer,
+.desk-source-footer > span,
+.desk-status,
+.desk-owner small,
+.desk-bottom > span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #5f7052;
+}
+.desk-source-footer,
+.desk-action-top {
+  flex-wrap: wrap;
+}
+.desk-action > p,
+.desk-bottom p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #56634f;
+}
+.connection-link {
+  font-size: 20px;
+  line-height: 1.5;
+  padding: 24px;
+}
+.connection-heading p {
+  color: #d0ddc6;
+}
+.connection-end b {
+  font-size: 16px;
+}
+.connection-end small {
+  font-size: 13px;
+}
+.faq-list summary {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.closing-section > p,
+.company-experience .closing-section p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #526847;
+}
+.booking-intro ul {
+  gap: 24px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+.booking-intro li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 20px;
+}
+.booking-intro li > span {
+  font-size: 15px;
+  color: #617353;
+}
+.booking-contact > p,
+.booking-email > a {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.booking-email > span,
+.booking-contact > small {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #56634f;
+}
+.footer-top p,
+.footer-top a {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.footer-top > div > span,
+.footer-bottom {
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (max-width: 1100px) {
+  .capability-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lifecycle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lifecycle-card:nth-child(2) {
+    border-right: 0;
+  }
+  .lifecycle-card:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .company-start {
+    gap: 24px;
+  }
+}
+@media (max-width: 800px) {
+  .journey-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .journey-step:last-child {
+    border-bottom: 1px solid #ccd3c1;
+  }
+  .step-description {
+    display: grid;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .feature > p {
+    max-width: 100%;
+  }
+  .feature-visual {
+    height: 260px;
+  }
+  .feature-intro > p,
+  .desk-heading > p {
+    max-width: 100%;
+  }
+  .company-start {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .start-path {
+    padding-top: 24px;
+  }
+  .desk-bottom {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .desk-bottom > span {
+    white-space: normal;
+  }
+}
+@media (max-width: 540px) {
+  .brand-audience {
+    font-size: 12px;
+  }
+  .audience-crosslink {
+    font-size: 13px;
+  }
+  .capability-strip {
+    column-gap: 16px;
+    row-gap: 24px;
+  }
+  .capability-strip > span {
+    font-size: 14px;
+    gap: 10px;
+    grid-template-columns: 24px 1fr;
+  }
+  .capability-icon {
+    width: 24px;
+    font-size: 24px;
+  }
+  .journey-step {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .step-content strong {
+    font-size: 25px;
+  }
+  .connection-link {
+    font-size: 18px;
+    padding-inline: 0;
+    gap: 16px;
+  }
+  .desk-tabs button {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .booking-contact {
+    padding: 28px 24px;
+  }
+  .booking-intro ul {
+    font-size: 18px;
+  }
+  .lifecycle-grid {
+    grid-template-columns: 1fr;
+  }
+  .lifecycle-card {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lifecycle-card:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Product illustrations remain readable without competing with page headings. */
+.case-top,
+.case-company small,
+.case-stages button span,
+.case-content-heading,
+.case-bottom,
+.bank-hero-rail,
+.business-desk-caption,
+.inbox-top small,
+.inbox-bottom,
+.request-detail > span,
+.stage-topline,
+.file-type,
+.file-heading,
+.document-sub,
+.document-highlight,
+.source-note,
+.status-pill,
+.portfolio-metrics small,
+.portfolio-table > div:first-child,
+.stage-caption,
+.stage-toast small {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.case-stages button,
+.case-rows > div,
+.case-note,
+.inbox-top strong,
+.business-inbox > p,
+.request-selector b,
+.request-selector small,
+.request-detail p,
+.business-note,
+.panel-header,
+.intelligence-card > p,
+.data-row,
+.portfolio-table > div,
+.stage-toast b {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.case-stages button {
+  padding-inline: 6px;
+}
+.case-content {
+  min-height: 330px;
+}
+.bank-hero-rail {
+  flex-wrap: wrap;
+}
+.case-content-heading,
+.case-bottom,
+.business-desk-caption,
+.inbox-bottom,
+.panel-header {
+  flex-wrap: wrap;
+}
+.business-inbox h2 {
+  line-height: 1.3;
+}
+.request-detail {
+  min-height: 190px;
+}
+.request-selector button {
+  align-items: flex-start;
+}
+.product-stage {
+  height: 510px;
+}
+.document-highlight {
+  padding: 12px;
+}
+.stage-toast {
+  max-width: 90%;
+}
+@media (max-width: 540px) {
+  .case-top {
+    flex-wrap: wrap;
+  }
+  .case-stages {
+    padding-inline: 8px;
+  }
+  .case-stages button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .product-stage {
+    height: 490px;
+  }
+  .file-front {
+    width: 78%;
+    left: 11%;
+  }
+  .file-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .document-highlight {
+    font-size: 11px;
+  }
+  .intelligence-card,
+  .portfolio-card {
+    width: 90%;
+    left: 5%;
+  }
+  .desk-scene {
+    padding: 24px 16px;
+  }
+}
+
+.feature-grid {
+  grid-template-rows: auto auto auto;
+  row-gap: 20px;
+}
+.feature {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.feature h3,
+.feature > p {
+  margin: 0;
+}
+.lifecycle-number {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.lifecycle-connection {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.intelligence-card h3 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.stage-caption > span,
+.stage-caption p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 800px) {
+  .feature-grid {
+    row-gap: 20px;
+  }
+  .feature {
+    padding-bottom: 24px;
+  }
+}

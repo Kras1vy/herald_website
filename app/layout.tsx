@@ -1,6 +1,7 @@
 import "./globals.css";
 import "./experience.css";
 import "./audiences.css";
+import "./readability.css";
 import type { Metadata } from "next";
 import { Manrope, Roboto_Mono } from "next/font/google";
 

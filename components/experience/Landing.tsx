@@ -420,7 +420,7 @@ export default function Landing({
           : [
               "Onboarding & KYC",
               "Credit & underwriting",
-              "Facilities & obligations",
+              "Credits & obligations",
               "Monitoring & follow-up",
             ]
         ).map((item, index) => (
@@ -476,7 +476,7 @@ export default function Landing({
                   ],
                   [
                     "See your financing",
-                    "Facilities & obligations",
+                    "Credits & obligations",
                     "Keep your financing information, bank relationships and upcoming obligations in view.",
                   ],
                   [
@@ -498,7 +498,7 @@ export default function Landing({
                   ],
                   [
                     "Keep the terms connected",
-                    "Facilities & obligations",
+                    "Credits & obligations",
                     "Keep facility records, agreement terms, payment schedules and reporting obligations close to the borrower.",
                   ],
                   [
@@ -668,12 +668,13 @@ export default function Landing({
                     <div className="network-node n1">{companies ? "Bank A" : "Borrower"}</div>
                     <div className="network-node n2">{companies ? "Bank B" : "Facility"}</div>
                     <div className="network-node n3">{companies ? "Bank C" : "Portfolio"}</div>
-                    <svg viewBox="0 0 300 180" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                       <path
-                        d="M150 90 60 42M150 90 246 70M150 90 92 148"
+                        d="M50 50 18 24M50 50 82 42M50 50 26 78"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="1"
+                        strokeWidth="1.5"
+                        vectorEffect="non-scaling-stroke"
                       />
                     </svg>
                   </>
